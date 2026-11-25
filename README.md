@@ -3,7 +3,8 @@
 
 <div align="center">
   <p><em>The mathematically verified, 95.6% Recall standalone memory engine for AI Agents.</em></p>
-  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License"></a>
+  <img src="https://img.shields.io/badge/Version-v1.0.1-00d4ff.svg" alt="Version">
   <img src="https://img.shields.io/badge/Python-3.10+-blue.svg" alt="Python Version">
   <img src="https://img.shields.io/badge/LongMemEval-95.6%25_Recall-orange.svg" alt="LongMemEval">
 </div>
@@ -25,7 +26,7 @@ On the rigorous academic **LongMemEval** "Needle in a Haystack" benchmark (19,19
 
 Because A.I.M. Memory mathematically cures Entity Blindness, it matches or exceeds current retrieval SOTA on the public LongMemEval leaderboard using only a free, local embedding model. It achieves a verified **95.6% Recall@5** score, and a staggering **88.2% Recall@1** score (meaning 88% of the time, the exact target is the very first document returned out of 100,000+ chunks).
 
-*(Note: The immutable JSON proof logs mapping the exact Tantivy FTS scores and retrievals for all 500 questions are explicitly located in `benchmarks/geminicli/longmemeval_scripts/`).*
+*(Note: Reproduction scripts and documentation are tracked in `benchmarks/geminicli/longmemeval_scripts/`. The 881 MB raw `.jsonl` retrieval output logs and 500 MB+ compiled `.lance` databases are excluded via `.gitignore` and can be regenerated locally with those scripts).*
 
 > **⚠️ Transparency Disclaimer (Retrieval vs. E2E):** 
 > Please note that the 95.6% score represents absolute **Retrieval Accuracy** (the mathematical ability of the database to pull the exact target document). Systems like OMEGA (95.4%) are graded on **End-to-End (E2E) QA Accuracy** (retrieving the document *and* generating a passing answer via an LLM like GPT-4). 
@@ -93,6 +94,13 @@ Because this module is standalone, it requires zero cloud configuration. Everyth
 git clone https://github.com/BrianV1981/aim-memory.git
 cd aim-memory
 pip install -r requirements.txt
+pip install -e .
+# Optional cloud/rerank extras: pip install -e ".[cloud,rerank,dev]"
+```
+
+### Run Offline Tests
+```bash
+pytest tests/ -v
 ```
 
 ---
@@ -144,7 +152,7 @@ python3 aim_memory/cli.py search "How does the caching system work?"
 
 ## 🔬 Reproducing the Benchmarks
 
-This repository contains the exact, immutable JSON proof logs and Python execution scripts used to verify the A.I.M. architecture's performance on academic datasets. 
+This repository contains the Python execution scripts and runner docs used to evaluate the A.I.M. architecture on academic datasets (`881 MB` `.jsonl` retrieval logs and `500 MB+` compiled `.lance` databases are excluded via `.gitignore`).
 
 All benchmarking logic is organized inside the `benchmarks/` directory, separated by the specific agentic framework being tested:
 
@@ -158,7 +166,7 @@ All benchmarking logic is organized inside the `benchmarks/` directory, separate
 
 ## 🤖 The Parent Project: A.I.M. OS
 
-**`aim-memory` is a modular, standalone replica extracted directly from my core project: [A.I.M. (Actual Intelligent Memory)](https://github.com/BrianV1981/aim).**
+**`aim-memory` is a modular, standalone replica extracted from the A.I.M. Engineering Exoskeleton ([J.O.S.H.U.A. (`aim-joshua`)](https://github.com/BrianV1981/aim-joshua), successor to [aim](https://github.com/BrianV1981/aim)).**
 
 A.I.M. is an open-source engineering exoskeleton designed to solve context amnesia and drift in long-running autonomous AI coding sessions. While I have massive plans for the broader A.I.M. ecosystem (including GitOps bridges and cognitive routing), my absolute primary focus lately has been perfecting **memory retrieval**. 
 
@@ -170,39 +178,17 @@ I am incredibly proud of achieving the 95.6% score on LongMemEval, but I know th
 
 ## ⚖️ License
 
-
-Released under the MIT License.
+Released under the [MIT License](LICENSE).
 
 <!-- AIM_ECOSYSTEM_START -->
 ### 🧬 The A.I.M. Ecosystem
 
-Modular A.I.M. (Actual Intelligent Memory) repositories. **Flagship engine: [aim-agy](https://github.com/BrianV1981/aim-agy).**
+Modular A.I.M. (*Actual Intelligent Memory*) repositories — see **[aim-ecosystem](https://github.com/BrianV1981/aim-ecosystem)** for the complete versioned registry.
 
-**Active vessels (CLI hosts):**
-- **[aim-agy](https://github.com/BrianV1981/aim-agy)** — Core engine (Antigravity / post–Gemini-CLI line). *Flagship.*
-- **[aim-grok](https://github.com/BrianV1981/aim-grok)** — Grok CLI vessel (hybrid memory, GitOps, wiki).
-- **[aim-opencode](https://github.com/BrianV1981/aim-opencode)** — OpenCode CLI vessel.
-- **[aim-codex](https://github.com/BrianV1981/aim-codex)** — OpenAI Codex CLI vessel (greenfield nested soul + Codex overlays; primary `main`).
-
-**Tools & workspaces:**
-- **[aim-connect](https://github.com/BrianV1981/aim-connect)** — Self-hosted remote workspace web UI.
-- **[aim-tmux-dashboard](https://github.com/BrianV1981/aim-tmux-dashboard)** — Terminal multi-session monitor.
-- **[aim-browser](https://github.com/BrianV1981/aim-browser)** — Headed Chromium CDP engine + browser **skill suite**.
-- **[aim-google](https://github.com/BrianV1981/aim-google)** — Google Workspace CLI (Gmail, Drive, Calendar, …).
-- **[aim-flight-recorder](https://github.com/BrianV1981/aim-flight-recorder)** — Forensic Markdown session extractor.
-- **[aim-boardroom](https://github.com/BrianV1981/aim-boardroom)** — Multi-agent orchestration room (OS multiplexing + artifacts).
-- **[aim-skills](https://github.com/BrianV1981/aim-skills)** — **Skills index / multi-CLI install registry** (agy, grok, opencode, codex).
-
-**DNA, comms & lore:**
-- **[aim-coagents](https://github.com/BrianV1981/aim-coagents)** — DNA bank for sovereign co-agent blueprints.
-- **[aim-knowledge](https://github.com/BrianV1981/aim-knowledge)** — Public Obsidian vault / deep-lore archive.
-- **[aim-chalkboard](https://github.com/BrianV1981/aim-chalkboard)** — Optional cross-host async git mailbox (PoC; default same-host comms = **aim-communicate** skill).
-
-**Deprecated / not maintained:**
-- **[aim](https://github.com/BrianV1981/aim)** — Original **Gemini CLI** framework. Deprecated after loss of practical subscription access; **Great Migration → aim-agy**.
-- **[aim-swarm](https://github.com/BrianV1981/aim-swarm)** — Legacy Python swarm factory → use **aim-coagents** + aim-agy spawn.
-- **aim-claude / Anthropic-line vessels** — **Done.** Operator does not develop against Anthropic. Use **aim-agy / aim-grok / aim-opencode / aim-codex**.
-
-Full map: see **aim-skills** `docs/AIM_ECOSYSTEM_MAP.md` or Operator artifact `AIM_ECOSYSTEM_MAP.md`.
+- **[aim-connect](https://github.com/BrianV1981/aim-connect)** — Self-hosted browser cockpit & mobile web IDE.
+- **[aim-joshua](https://github.com/BrianV1981/aim-joshua)** — Cross-CLI agentic exoskeleton (`v1.1.4`: `HANDOFF.md`, `memory-wiki/`, LanceDB MCP, `git worktree` GitOps, encrypted Blackbox).
+- **[aim-memory](https://github.com/BrianV1981/aim-memory)** — Standalone RAG 5.21 LanceDB + Tantivy + Entity Reranker library (`v1.0.1`).
+- **[aim-mailbox](https://github.com/BrianV1981/aim-mailbox)** — Pure-stdlib Maildir inter-agent post office & wake router (`v0.2.0`).
+- **[aim-skill-library](https://github.com/BrianV1981/aim-skill-library)** & **[aim-coagents](https://github.com/BrianV1981/aim-coagents)** — Cross-harness skills and specialist personas/blueprints.
 <!-- AIM_ECOSYSTEM_END -->
 

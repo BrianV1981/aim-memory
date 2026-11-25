@@ -1,7 +1,15 @@
-# Protect GitHub from massive LanceDB directories
+# Protect GitHub from massive LanceDB directories & retrieval logs
 benchmarks/databases/
+benchmarks/**/*.jsonl
 __pycache__/
 *.pyc
 .env
 benchmarks/geminicli/longmemeval_scripts/data/longmemeval_s_cleaned.json
 benchmarks/geminicli/longmemeval_scripts/data/raw_jsonl/
+
+joshua_os/
+aim
+aim.ps1
+aim.cmd
+workspace/
+archive/

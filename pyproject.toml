@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aim-memory"
+version = "1.0.1"
+description = "Standalone RAG 5.21 memory engine featuring LanceDB, Tantivy FTS, and an Entity Intersection Reranker."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Brian Vasquez" }]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "lancedb>=0.3.1",
+    "tantivy>=0.21.0",
+    "pandas>=2.0.0",
+    "pyarrow>=14.0.1",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+cloud = [
+    "keyring>=24.0.0",
+    "google-genai>=1.0.0",
+]
+rerank = [
+    "flashrank>=0.2.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+aim-memory = "aim_memory.cli:main"
+
+[tool.setuptools.packages.find]
+exclude = ["benchmarks", "benchmarks.*", "tests", "tests.*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
